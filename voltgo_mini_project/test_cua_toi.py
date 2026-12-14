@@ -1,5 +1,3 @@
-import pytest
-
 from ctdl import LinkedQueue, LinkedStack
 from lich_sac import LichSac
 from tram_sac import TramSac
@@ -32,7 +30,7 @@ def test_queue_remove_head_middle_tail():
     assert not q.roi_hang("X")
 
 
-def test_stack_lifo():
+def test_stack_lifo_and_empty():
     stack = LinkedStack()
     stack.push(1)
     stack.push(2)
@@ -40,13 +38,21 @@ def test_stack_lifo():
     assert stack.pop() == 2
     assert stack.pop() == 1
     assert stack.size() == 0
+    try:
+        stack.peek()
+        assert False
+    except IndexError as exc:
+        assert str(exc) == "ngăn xếp rỗng"
 
 
 def test_schedule_duplicate_undo_redo():
     lich = LichSac()
     lich.dat_lich("A")
-    with pytest.raises(ValueError, match="Xe đã có lịch sạc"):
+    try:
         lich.dat_lich("A")
+        assert False
+    except ValueError as exc:
+        assert str(exc) == "Xe đã có lịch sạc"
     assert lich.hoan_tac() == "A"
     assert lich.ds_lich == []
     assert lich.lam_lai() == "A"
